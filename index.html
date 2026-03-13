@@ -1,0 +1,847 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان شهادة الثانوية العامة - البابل شيت الرسمي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #27ae60;
+            --bg-color: #d1d8e0;
+            --paper-color: #ffffff;
+            --border-color: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* تنسيق الورقة (محاكاة ورقة A4) */
+        .page {
+            width: 100%;
+            max-width: 950px;
+            background-color: var(--paper-color);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 2px;
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+        }
+
+        /* رأس الورقة */
+        .header {
+            text-align: center;
+            border-bottom: 4px double #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #000;
+            font-size: 1.6rem;
+            margin: 5px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* حقل السنة الدراسية القابل للتعديل */
+        .year-input {
+            font-size: inherit;
+            font-family: inherit;
+            font-weight: 900;
+            color: var(--primary-color);
+            border: 1px dashed #ccc;
+            background: #f9f9f9;
+            text-align: center;
+            width: 140px;
+            padding: 2px 5px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .year-input:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            background: #fff;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.3);
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            gap: 20px;
+        }
+
+        /* البيانات الأساسية */
+        .student-info-box {
+            flex: 2;
+            border: 2px solid #333;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 4px;
+        }
+
+        .info-row label {
+            font-weight: bold;
+            width: 100px;
+            font-size: 0.95rem;
+        }
+
+        .info-row input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* رقم الجلوس الشبكي */
+        .seat-number-box {
+            flex: 1;
+            border: 2px solid #333;
+            padding: 8px;
+            border-radius: 5px;
+            text-align: center;
+            background-color: #fafafa;
+        }
+
+        .seat-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+
+        .seat-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2px;
+            direction: ltr;
+        }
+
+        .seat-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .seat-input {
+            width: 22px;
+            height: 26px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            border: 1px solid #333;
+            border-radius: 3px;
+        }
+
+        .seat-bubble {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #7f8c8d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #fff;
+            color: #555;
+        }
+
+        .seat-radio { display: none; }
+        .seat-radio:checked + .seat-bubble {
+            background-color: #333;
+            color: #fff;
+            border-color: #333;
+        }
+
+        /* رقم النموذج و التعليمات */
+        .middle-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .model-number {
+            border: 2px solid #333;
+            padding: 10px;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            background: #fff3e0;
+            font-size: 0.9rem;
+        }
+
+        .instructions {
+            flex: 1;
+            border: 2px solid #333;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            background-color: #f1f8e9;
+        }
+
+        .instructions ul { margin: 5px 0 0 0; padding-right: 20px; }
+
+        /* جدول التوقيعات (محدث بالبصمة) */
+        .signatures-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .signatures-table th, .signatures-table td {
+            border: 1px solid #333;
+            padding: 8px;
+        }
+        .signatures-table th { background-color: #eee; }
+        .signatures-table td { height: 60px; vertical-align: middle; }
+
+        .fp-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border: 2px dashed #adb5bd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            color: #495057;
+            font-weight: bold;
+            user-select: none;
+            min-width: 140px;
+        }
+
+        .fp-btn:hover {
+            background: #e9ecef;
+            border-color: #6c757d;
+        }
+
+        /* تأثير المسح (الأنيميشن) */
+        .fp-btn.scanning {
+            background: #e3f2fd;
+            border-color: #2196f3;
+            color: #1565c0;
+            animation: pulseScan 1s infinite alternate;
+            pointer-events: none;
+        }
+
+        @keyframes pulseScan {
+            0% { box-shadow: 0 0 0 0 rgba(33, 150, 243, 0.4); }
+            100% { box-shadow: 0 0 0 10px rgba(33, 150, 243, 0); }
+        }
+
+        /* تأثير نجاح البصمة */
+        .fp-btn.scanned {
+            background: #e8f5e9;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            animation: popCheck 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popCheck {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+
+        /* العناوين والأقسام */
+        .section-title {
+            background-color: #eee;
+            border: 2px solid #333;
+            padding: 8px;
+            text-align: center;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .mcq-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px dashed #ccc;
+            padding-bottom: 3px;
+        }
+
+        .question-num { font-weight: bold; font-size: 1rem; width: 25px; }
+        .options { display: flex; gap: 4px; }
+
+        .bubble-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #7f8c8d;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 11px;
+            color: #555;
+            background: #fff;
+        }
+
+        input[type="radio"]:checked + .bubble-label {
+            background-color: #333;
+            color: white;
+            border-color: #333;
+        }
+
+        /* الأسئلة المقالية */
+        .essay-box {
+            border: 2px solid #333;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .essay-box label {
+            display: block;
+            background: #eee;
+            padding: 8px;
+            font-weight: bold;
+            border-bottom: 1px solid #333;
+            font-size: 0.95rem;
+        }
+        .essay-box textarea {
+            width: 100%;
+            height: 120px;
+            padding: 10px;
+            border: none;
+            resize: vertical;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* الأزرار والنتيجة */
+        .controls-container {
+            width: 100%;
+            max-width: 950px;
+            margin-bottom: 50px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background-color: #1e8449; transform: translateY(-2px); }
+
+        /* التذييل */
+        .global-footer {
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+            background: #fff;
+            border-top: 3px solid var(--primary-color);
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.1);
+        }
+        .global-footer .english {
+            font-family: Arial, sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: #333;
+            direction: ltr;
+            margin-bottom: 10px;
+        }
+        .global-footer .arabic {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #e74c3c;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.5), 0 0 20px rgba(231, 76, 60, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        /* نافذة النتيجة */
+        #results-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 1000; overflow-y: auto;
+        }
+        .modal-content {
+            background: white; max-width: 800px; margin: 50px auto;
+            padding: 40px; border-radius: 10px; text-align: center;
+        }
+        .score-circle {
+            width: 150px; height: 150px; border-radius: 50%;
+            border: 10px solid #eee; border-top-color: var(--accent-color);
+            margin: 0 auto 20px; display: flex; align-items: center;
+            justify-content: center; font-size: 2.5rem; font-weight: 900;
+        }
+        .password-section {
+            margin-top: 20px; padding: 20px; background: #f9f9f9; border-radius: 8px; border: 1px solid #ddd;
+        }
+        .password-section input { padding: 8px; border: 1px solid #ccc; font-size: 1rem;}
+        .password-section button { padding: 8px 15px; background: #333; color: #fff; border: none; cursor: pointer; font-size: 1rem; font-family: inherit;}
+
+        .correct-ans { background-color: #4caf50 !important; border-color: #4caf50 !important; color: white !important; }
+        .wrong-ans { background-color: #f44336 !important; border-color: #f44336 !important; color: white !important; }
+
+        @media (max-width: 768px) {
+            .top-section { flex-direction: column; }
+            .mcq-container { grid-template-columns: repeat(2, 1fr); }
+            .middle-section { flex-direction: column; }
+            .global-footer .english { font-size: 1.2rem; }
+            .global-footer .arabic { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page" id="page1">
+        <div class="header">
+            <h1>امتحان شهادة الثانوية العامة للعام الدراسي 
+                <input type="text" class="year-input sync-year" value="2026/2025" oninput="syncField('sync-year', this.value)">
+            </h1>
+        </div>
+
+        <div class="top-section">
+            <div class="student-info-box">
+                <div class="info-row">
+                    <label>اسم الطالب:</label>
+                    <input type="text" class="sync-name" oninput="syncField('sync-name', this.value)">
+                </div>
+                <div class="info-row">
+                    <label>اسم المدرسة:</label>
+                    <input type="text" class="sync-school" oninput="syncField('sync-school', this.value)">
+                </div>
+                <div class="info-row">
+                    <label>اسم المادة:</label>
+                    <input type="text" class="sync-subject" oninput="syncField('sync-subject', this.value)">
+                </div>
+            </div>
+
+            <div class="seat-number-box">
+                <div class="seat-title">رقم الجلوس<br><small>اكتب الرقم ثم ظلله بالأسفل</small></div>
+                <div class="seat-grid" id="seat-grid-p1"></div>
+            </div>
+        </div>
+
+        <div class="middle-section">
+            <div class="model-number">
+                <span>رقم النموذج:</span>
+                <div class="options">
+                    <div><input type="radio" name="formModel_p1" id="m_A1" value="أ" class="sync-model" onchange="syncRadioGroup('sync-model', 'أ')"><label class="bubble-label" for="m_A1">أ</label></div>
+                    <div><input type="radio" name="formModel_p1" id="m_B1" value="ب" class="sync-model" onchange="syncRadioGroup('sync-model', 'ب')"><label class="bubble-label" for="m_B1">ب</label></div>
+                    <div><input type="radio" name="formModel_p1" id="m_C1" value="ج" class="sync-model" onchange="syncRadioGroup('sync-model', 'ج')"><label class="bubble-label" for="m_C1">ج</label></div>
+                    <div><input type="radio" name="formModel_p1" id="m_D1" value="د" class="sync-model" onchange="syncRadioGroup('sync-model', 'د')"><label class="bubble-label" for="m_D1">د</label></div>
+                </div>
+            </div>
+            <div class="instructions">
+                <strong>. تعليمات الإجابة:</strong>
+                <ul>
+                    <li>استخدم فقط القلم الرصاص أو الجاف الأزرق - الاسود وممنوع استخدام الكوريكتور .</li>
+                    <li>ظلل الدائرة المعبرة عن اجابتك بالكامل ولن يعتد بأي علامة أخري مثل (صح أو خطأ).</li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="signatures-table">
+            <tr>
+                <th>توقيع الطالب ثلاثيا (إلكتروني)</th>
+                <th>توقيع الملاحظ (۱)</th>
+                <th>توقيع الملاحظ (۲)</th>
+            </tr>
+            <tr>
+                <td><div class="fp-btn fp-student" onclick="toggleFingerprint('student')">👆 اضغط للبصمة</div></td>
+                <td><div class="fp-btn fp-obs1" onclick="toggleFingerprint('obs1')">👆 اضغط للبصمة</div></td>
+                <td><div class="fp-btn fp-obs2" onclick="toggleFingerprint('obs2')">👆 اضغط للبصمة</div></td>
+            </tr>
+        </table>
+
+        <div class="section-title">المجموعة الأولي: اختيار من متعدد</div>
+        <div class="mcq-container" id="mcq-container"></div>
+    </div>
+
+
+    <div class="page" id="page2">
+        <div class="header">
+            <h1>امتحان شهادة الثانوية العامة للعام الدراسي 
+                <input type="text" class="year-input sync-year" value="2026/2025" oninput="syncField('sync-year', this.value)">
+            </h1>
+        </div>
+
+        <div class="top-section">
+            <div class="student-info-box">
+                <div class="info-row">
+                    <label>اسم الطالب:</label>
+                    <input type="text" class="sync-name" oninput="syncField('sync-name', this.value)">
+                </div>
+                <div class="info-row">
+                    <label>اسم المدرسة:</label>
+                    <input type="text" class="sync-school" oninput="syncField('sync-school', this.value)">
+                </div>
+                <div class="info-row">
+                    <label>اسم المادة:</label>
+                    <input type="text" class="sync-subject" oninput="syncField('sync-subject', this.value)">
+                </div>
+            </div>
+
+            <div class="seat-number-box">
+                <div class="seat-title">رقم الجلوس<br><small>اكتب الرقم ثم ظلله بالأسفل</small></div>
+                <div class="seat-grid" id="seat-grid-p2"></div>
+            </div>
+        </div>
+
+        <div class="middle-section">
+            <div class="model-number">
+                <span>رقم النموذج:</span>
+                <div class="options">
+                    <div><input type="radio" name="formModel_p2" id="m_A2" value="أ" class="sync-model" onchange="syncRadioGroup('sync-model', 'أ')"><label class="bubble-label" for="m_A2">أ</label></div>
+                    <div><input type="radio" name="formModel_p2" id="m_B2" value="ب" class="sync-model" onchange="syncRadioGroup('sync-model', 'ب')"><label class="bubble-label" for="m_B2">ب</label></div>
+                    <div><input type="radio" name="formModel_p2" id="m_C2" value="ج" class="sync-model" onchange="syncRadioGroup('sync-model', 'ج')"><label class="bubble-label" for="m_C2">ج</label></div>
+                    <div><input type="radio" name="formModel_p2" id="m_D2" value="د" class="sync-model" onchange="syncRadioGroup('sync-model', 'د')"><label class="bubble-label" for="m_D2">د</label></div>
+                </div>
+            </div>
+            <div class="instructions">
+                <strong>. تعليمات الإجابة:</strong>
+                <ul>
+                    <li>استخدم فقط القلم الرصاص أو الجاف الأزرق - الاسود وممنوع استخدام الكوريكتور .</li>
+                    <li>ظلل الدائرة المعبرة عن اجابتك بالكامل ولن يعتد بأي علامة أخري.</li>
+                </ul>
+            </div>
+        </div>
+
+        <table class="signatures-table">
+            <tr>
+                <th>توقيع الطالب ثلاثيا (إلكتروني)</th>
+                <th>توقيع الملاحظ (۱)</th>
+                <th>توقيع الملاحظ (۲)</th>
+            </tr>
+            <tr>
+                <td><div class="fp-btn fp-student" onclick="toggleFingerprint('student')">👆 اضغط للبصمة</div></td>
+                <td><div class="fp-btn fp-obs1" onclick="toggleFingerprint('obs1')">👆 اضغط للبصمة</div></td>
+                <td><div class="fp-btn fp-obs2" onclick="toggleFingerprint('obs2')">👆 اضغط للبصمة</div></td>
+            </tr>
+        </table>
+
+        <div class="section-title">المجموعة الثانية: إجابة الأسئلة المقالية</div>
+        <div id="essay-container">
+            <div class="essay-box">
+                <label>إجابة السؤال المقالي الأول:</label>
+                <textarea id="essay1" oninput="autoSave()"></textarea>
+            </div>
+            <div class="essay-box">
+                <label>إجابة السؤال المقالي الثاني:</label>
+                <textarea id="essay2" oninput="autoSave()"></textarea>
+            </div>
+            <div class="essay-box">
+                <label>إجابة السؤال المقالي الثالث:</label>
+                <textarea id="essay3" oninput="autoSave()"></textarea>
+            </div>
+            <div class="essay-box">
+                <label>إجابة السؤال المقالي الرابع:</label>
+                <textarea id="essay4" oninput="autoSave()"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls-container">
+        <button class="submit-btn" onclick="submitExam()">إنهاء وتسليم الاختبار إلكترونياً</button>
+    </div>
+
+    <div class="global-footer">
+        <div class="english">All Rights Reserved &reg;&copy; Design & Programming by Mahmoud Mohamed</div>
+        <div class="arabic">ولاتنسونا من خالص دعائكم بظهر الغيب</div>
+    </div>
+
+    <div id="results-modal">
+        <div class="modal-content">
+            <h2>تم تسليم الاختبار بنجاح!</h2>
+            <div class="score-circle"><span id="final-score">0/60</span></div>
+            <h3>رقم الجلوس: <span id="display-seat" style="color:red; letter-spacing: 2px;"></span></h3>
+            <p>هذه الدرجة لأسئلة الاختيار من متعدد فقط.</p>
+            
+            <div class="password-section">
+                <p>للاطلاع على الإجابات النموذجية (للمعلم والطالب)، أدخل كلمة المرور:</p>
+                <input type="password" id="ans-password" placeholder="كلمة المرور">
+                <button onclick="checkPassword()">عرض الإجابات في الورقة</button>
+                <p id="pwd-error" style="color: red; display: none; margin-top: 10px;">كلمة المرور غير صحيحة!</p>
+            </div>
+            <br>
+            <button onclick="document.getElementById('results-modal').style.display='none'" style="padding:10px 20px; font-weight:bold; cursor:pointer;">إغلاق النافذة</button>
+        </div>
+    </div>
+
+<script>
+    const totalQuestions = 60;
+    const options = ['أ', 'ب', 'ج', 'د'];
+    const seatDigitsCount = 7;
+    
+    // حالة البصمات
+    let fpState = { student: false, obs1: false, obs2: false };
+
+    // 1. نظام البصمة الإلكترونية ومزامنتها
+    function toggleFingerprint(role) {
+        // منع التعديل إذا كانت البصمة موضوعة بالفعل لإلغائها (يمكنك جعلها تقبل الإلغاء إذا أردت بحذف هذا الشرط)
+        const btns = document.querySelectorAll('.fp-' + role);
+        
+        // إذا لم تكن مبصومة، أظهر حركة المسح
+        if (!fpState[role]) {
+            btns.forEach(btn => {
+                btn.classList.add('scanning');
+                btn.innerHTML = '⏳ جاري المسح...';
+            });
+            
+            // محاكاة وقت أخذ البصمة (ثانية واحدة)
+            setTimeout(() => {
+                fpState[role] = true;
+                btns.forEach(btn => btn.classList.remove('scanning'));
+                renderFingerprints();
+                autoSave();
+            }, 1000);
+        } else {
+            // السماح بإلغاء البصمة (اختياري)
+            fpState[role] = false;
+            renderFingerprints();
+            autoSave();
+        }
+    }
+
+    function renderFingerprints() {
+        Object.keys(fpState).forEach(role => {
+            document.querySelectorAll('.fp-' + role).forEach(btn => {
+                if (fpState[role]) {
+                    btn.classList.add('scanned');
+                    btn.innerHTML = '✅ بصمة معتمدة';
+                } else {
+                    btn.classList.remove('scanned');
+                    btn.innerHTML = '👆 اضغط للبصمة';
+                }
+            });
+        });
+    }
+
+    // 2. مزامنة الحقول بين الصفحتين
+    function syncField(className, value) {
+        document.querySelectorAll('.' + className).forEach(el => el.value = value);
+        autoSave();
+    }
+
+    function syncRadioGroup(className, value) {
+        document.querySelectorAll('.' + className).forEach(radio => {
+            if (radio.value === value) radio.checked = true;
+        });
+        autoSave();
+    }
+
+    // 3. توليد شبكة رقم الجلوس للصفحتين ومزامنتها
+    function renderSeatGrid(containerId, pagePrefix) {
+        let seatHtml = '';
+        for (let i = 0; i < seatDigitsCount; i++) {
+            seatHtml += `<div class="seat-col">`;
+            seatHtml += `<input type="text" maxlength="1" class="seat-input sync-seat-input-${i}" oninput="syncSeatDigit(${i}, this.value, 'input')">`;
+            for (let j = 0; j <= 9; j++) {
+                seatHtml += `
+                    <div>
+                        <input type="radio" name="seat_${pagePrefix}_${i}" id="s_${pagePrefix}_${i}_${j}" value="${j}" class="seat-radio sync-seat-radio-${i}-${j}" onchange="syncSeatDigit(${i}, ${j}, 'radio')">
+                        <label class="seat-bubble" for="s_${pagePrefix}_${i}_${j}">${j}</label>
+                    </div>`;
+            }
+            seatHtml += `</div>`;
+        }
+        document.getElementById(containerId).innerHTML = seatHtml;
+    }
+
+    renderSeatGrid('seat-grid-p1', 'p1');
+    renderSeatGrid('seat-grid-p2', 'p2');
+
+    function syncSeatDigit(colIndex, val, source) {
+        let validVal = (val >= '0' && val <= '9' && val !== '') ? val : '';
+        document.querySelectorAll('.sync-seat-input-' + colIndex).forEach(input => input.value = validVal);
+        if (validVal !== '') {
+            document.querySelectorAll(`.sync-seat-radio-${colIndex}-${validVal}`).forEach(radio => radio.checked = true);
+        } else {
+            document.querySelectorAll(`input[name^="seat_p1_${colIndex}"], input[name^="seat_p2_${colIndex}"]`).forEach(radio => radio.checked = false);
+        }
+        autoSave();
+    }
+
+    function getFullSeatNumber() {
+        let num = '';
+        for (let i = 0; i < seatDigitsCount; i++) {
+            num += document.querySelector(`.sync-seat-input-${i}`).value || '-';
+        }
+        return num;
+    }
+
+    // 4. توليد 60 سؤال اختيار من متعدد (في الصفحة الأولى فقط)
+    const mcqContainer = document.getElementById('mcq-container');
+    let mcqHtml = '';
+    for (let i = 1; i <= totalQuestions; i++) {
+        let optsHtml = '';
+        options.forEach(opt => {
+            optsHtml += `
+                <div>
+                    <input type="radio" name="q${i}" id="q${i}_${opt}" value="${opt}" onchange="autoSave()">
+                    <label class="bubble-label" for="q${i}_${opt}">${opt}</label>
+                </div>`;
+        });
+        mcqHtml += `<div class="question"><div class="question-num">${i}</div><div class="options">${optsHtml}</div></div>`;
+    }
+    mcqContainer.innerHTML = mcqHtml;
+
+    const modelAnswers = {};
+    for(let i=1; i<=totalQuestions; i++) modelAnswers[i] = options[Math.floor(Math.random() * options.length)];
+
+    // 5. نظام الحفظ التلقائي والاسترجاع (مع إضافة حالة البصمات)
+    function autoSave() {
+        const data = {
+            year: document.querySelector('.sync-year').value,
+            name: document.querySelector('.sync-name').value,
+            school: document.querySelector('.sync-school').value,
+            subject: document.querySelector('.sync-subject').value,
+            model: document.querySelector('.sync-model:checked')?.value || '',
+            seat: getFullSeatNumber(),
+            fingerprints: fpState, // حفظ حالة البصمات
+            essays: [
+                document.getElementById('essay1').value,
+                document.getElementById('essay2').value,
+                document.getElementById('essay3').value,
+                document.getElementById('essay4').value
+            ],
+            answers: {}
+        };
+        for (let i = 1; i <= totalQuestions; i++) {
+            const checked = document.querySelector(`input[name="q${i}"]:checked`);
+            if (checked) data.answers[i] = checked.value;
+        }
+        localStorage.setItem('officialExamDataV3', JSON.stringify(data));
+    }
+
+    function loadSavedData() {
+        const data = JSON.parse(localStorage.getItem('officialExamDataV3'));
+        if (data) {
+            if(data.year) syncField('sync-year', data.year);
+            if(data.name) syncField('sync-name', data.name);
+            if(data.school) syncField('sync-school', data.school);
+            if(data.subject) syncField('sync-subject', data.subject);
+            if(data.model) syncRadioGroup('sync-model', data.model);
+            
+            if (data.seat) {
+                for (let i = 0; i < seatDigitsCount; i++) {
+                    const digit = data.seat[i];
+                    if (digit !== '-') syncSeatDigit(i, digit, 'load');
+                }
+            }
+            if(data.essays) {
+                document.getElementById('essay1').value = data.essays[0] || '';
+                document.getElementById('essay2').value = data.essays[1] || '';
+                document.getElementById('essay3').value = data.essays[2] || '';
+                document.getElementById('essay4').value = data.essays[3] || '';
+            }
+            if(data.fingerprints) {
+                fpState = data.fingerprints;
+                renderFingerprints();
+            }
+            for (let i = 1; i <= totalQuestions; i++) {
+                if (data.answers[i]) {
+                    const radio = document.getElementById(`q${i}_${data.answers[i]}`);
+                    if (radio) radio.checked = true;
+                }
+            }
+        }
+    }
+
+    // 6. التسليم والمراجعة
+    function submitExam() {
+        let score = 0;
+        for (let i = 1; i <= totalQuestions; i++) {
+            const checked = document.querySelector(`input[name="q${i}"]:checked`);
+            if (checked && checked.value === modelAnswers[i]) score++;
+        }
+        document.getElementById('final-score').innerText = `${score}/60`;
+        document.getElementById('display-seat').innerText = getFullSeatNumber().replace(/-/g, '_');
+        document.getElementById('results-modal').style.display = 'block';
+    }
+
+    function checkPassword() {
+        const pwd = document.getElementById('ans-password').value;
+        if (pwd === 'mahmoud') {
+            document.getElementById('pwd-error').style.display = 'none';
+            document.getElementById('results-modal').style.display = 'none';
+            showModelAnswersOnPaper();
+        } else {
+            document.getElementById('pwd-error').style.display = 'block';
+        }
+    }
+
+    function showModelAnswersOnPaper() {
+        for (let i = 1; i <= totalQuestions; i++) {
+            const checked = document.querySelector(`input[name="q${i}"]:checked`);
+            const correctAns = modelAnswers[i];
+            if (checked) {
+                const label = checked.nextElementSibling;
+                if (checked.value === correctAns) {
+                    label.classList.add('correct-ans');
+                } else {
+                    label.classList.add('wrong-ans');
+                }
+            }
+            const correctRadio = document.getElementById(`q${i}_${correctAns}`);
+            if (correctRadio) {
+                correctRadio.nextElementSibling.style.border = "3px solid #4caf50";
+                correctRadio.nextElementSibling.style.boxShadow = "0 0 5px #4caf50";
+            }
+        }
+        // تجميد جميع المدخلات وأزرار البصمة لمنع التعديل بعد التصحيح
+        document.querySelectorAll('input, textarea').forEach(input => input.disabled = true);
+        document.querySelectorAll('.fp-btn').forEach(btn => btn.style.pointerEvents = 'none');
+        window.scrollTo({ top: document.getElementById('mcq-container').offsetTop - 50, behavior: 'smooth' });
+    }
+
+    window.onload = loadSavedData;
+</script>
+</body>
+</html>
+
